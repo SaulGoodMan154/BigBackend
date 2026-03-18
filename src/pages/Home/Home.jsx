@@ -2,14 +2,10 @@ import React from "react";
 import Slider from "react-slick";
 import { Link } from "react-router-dom";
 import {
-  FaGamepad,
   FaShield,
   FaBolt,
   FaStar,
   FaUsers,
-  FaTrophy,
-  FaLock,
-  FaCheck,
 } from "react-icons/fa6";
 
 const Home = () => {
@@ -28,27 +24,31 @@ const Home = () => {
   const featuredGames = [
     {
       name: "PUBG Mobile",
-      image: "/images/pubg-hero.jpg",
+      image: "/pubg-card.png",
+      game: "pubg",
       accounts: "2,500+",
       description:
         "Premium PUBG Mobile accounts with rare skins and high ranks",
     },
     {
       name: "Free Fire",
-      image: "/images/freefire-hero.jpg",
+      image: "/freefire-card.png",
+      game: "freefire",
       accounts: "1,800+",
       description:
         "Elite Free Fire accounts with exclusive characters and pets",
     },
     {
       name: "Fortnite",
-      image: "/images/fortnite-hero.jpg",
+      image: "/fortnite-card.png",
+      game: "fortnite",
       accounts: "3,200+",
-      description: "Fortnite accounts with rare skins and battle passes",
+      description: "Fortnite accounts with rare OG skins and battle passes",
     },
     {
       name: "Call of Duty Mobile",
-      image: "/images/codm-hero.jpg",
+      image: "/codm-card.png",
+      game: "codm",
       accounts: "1,200+",
       description: "COD Mobile accounts with legendary weapons and skins",
     },
@@ -56,9 +56,7 @@ const Home = () => {
 
   const features = [
     {
-      icon: (
-        <FaShield className="text-4xl text-green-500 justify-content: center" />
-      ),
+      icon: <FaShield className="text-4xl text-green-500" />,
       title: "Secure Transactions",
       description:
         "All transactions are protected with escrow system and buyer protection",
@@ -91,8 +89,28 @@ const Home = () => {
 
   return (
     <div className="home" style={{ fontFamily: "Space Grotesk" }}>
-      <section className="relative min-h-screen bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900">
-        <div className="absolute inset-0 bg-black bg-opacity-40"></div>
+      {/* ── Hero Section with Video Background ── */}
+      <section className="relative min-h-screen overflow-hidden">
+        {/* Looping gaming video — served locally from public/ folder */}
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="absolute inset-0 w-full h-full object-cover"
+          style={{ opacity: 0.48 }}
+        >
+          <source src="/gaming-hero.mp4" type="video/mp4" />
+        </video>
+        {/* Gradient overlay on top of video — sits between video + content */}
+        <div
+          className="absolute inset-0 bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900"
+          style={{ opacity: 0.82 }}
+        />
+        {/* Extra dark tint for text readability */}
+        <div className="absolute inset-0 bg-black" style={{ opacity: 0.3 }} />
+
+        {/* Content */}
         <div className="relative z-10 container mx-auto px-4 py-20">
           <div className="text-center py-20" data-aos="fade-up">
             <h1 className="text-5xl md:text-7xl font-bold mb-6 bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
@@ -121,6 +139,7 @@ const Home = () => {
         </div>
       </section>
 
+      {/* ── Popular Games Cards ── */}
       <section className="py-20 bg-gray-900">
         <div className="container mx-auto px-4">
           <h2
@@ -137,8 +156,21 @@ const Home = () => {
                 data-aos="fade-up"
                 data-aos-delay={index * 100}
               >
-                <div className="h-48 bg-gradient-to-br from-purple-600 to-blue-600 flex items-center justify-center">
-                  <FaGamepad className="text-6xl text-white" />
+                {/* Game card image */}
+                <div className="h-48 overflow-hidden relative">
+                  <img
+                    src={game.image}
+                    alt={game.name}
+                    className="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
+                    onError={(e) => {
+                      e.target.onerror = null;
+                      e.target.parentNode.style.background =
+                        "linear-gradient(135deg, #7c3aed, #2563eb)";
+                      e.target.style.display = "none";
+                    }}
+                  />
+                  {/* Gradient fade at bottom of image into card body */}
+                  <div className="absolute bottom-0 left-0 right-0 h-12 bg-gradient-to-t from-gray-800 to-transparent" />
                 </div>
                 <div className="p-6">
                   <h3 className="text-xl font-bold text-white mb-2">
@@ -150,9 +182,7 @@ const Home = () => {
                       {game.accounts} available
                     </span>
                     <Link
-                      to={`/marketplace/${game.name
-                        .toLowerCase()
-                        .replace(/\s+/g, "")}`}
+                      to={`/marketplace/${game.game}`}
                       className="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-full text-sm transition-colors"
                     >
                       View All
@@ -165,6 +195,7 @@ const Home = () => {
         </div>
       </section>
 
+      {/* ── Why Choose BigB ── */}
       <section className="py-20 bg-gray-800">
         <div className="container mx-auto px-4">
           <h2
@@ -181,7 +212,7 @@ const Home = () => {
                 data-aos="fade-up"
                 data-aos-delay={index * 100}
               >
-                <div className=" flex items-center justify-center mb-6">
+                <div className="flex items-center justify-center mb-6">
                   {feature.icon}
                 </div>
                 <h3 className="text-xl font-bold text-white mb-4">
@@ -194,6 +225,7 @@ const Home = () => {
         </div>
       </section>
 
+      {/* ── Stats ── */}
       <section className="py-20 bg-gradient-to-r from-purple-900 to-blue-900">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
@@ -214,6 +246,7 @@ const Home = () => {
         </div>
       </section>
 
+      {/* ── CTA ── */}
       <section className="py-20 bg-gray-900">
         <div className="container mx-auto px-4 text-center">
           <div className="max-w-4xl mx-auto" data-aos="fade-up">
